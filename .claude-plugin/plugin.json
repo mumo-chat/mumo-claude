@@ -3,7 +3,7 @@
   "name": "mumo",
   "displayName": "mumo",
   "version": "0.10.0",
-  "description": "Multi-model deliberation panel. Diverse AI voices + claim-level reactions on contested decisions.",
+  "description": "A frontier panel for your Claude agent. GPT, Gemini & more respond to Claude and react to each other, so you can see where they agree and diverge. US & Canada only.",
   "author": {
     "name": "mumo",
     "url": "https://mumo.chat"
