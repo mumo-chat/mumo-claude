@@ -103,7 +103,7 @@ Skip mumo for factual lookups, routine refactors, formatting, syntax help, or an
 ## Links
 
 - Product — https://mumo.chat
-- Install guide — https://mumo.chat/install/claude-code
+- Install guide — https://mumo.chat/install/claude
 - MCP reference — https://mumo.chat/docs/mcp
 - REST API — https://mumo.chat/docs/api
 - Privacy Policy — https://mumo.chat/legal/privacy

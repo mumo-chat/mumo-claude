@@ -234,7 +234,7 @@ Omit `models` and mumo selects the panel. If the user names a lab or family ("as
 
 - MCP docs: https://mumo.chat/docs/mcp
 - REST API: https://mumo.chat/docs/api
-- Install guide: https://mumo.chat/install/claude-code
+- Install guide: https://mumo.chat/install/claude
 - Reading reactions: `references/reading-reactions.md`
 - Takeaway mechanics: `references/takeaway.md`
 - Writing reactions: `references/writing-reactions.md`

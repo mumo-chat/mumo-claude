@@ -8,8 +8,8 @@
     "name": "mumo",
     "url": "https://mumo.chat"
   },
-  "homepage": "https://mumo.chat/install/claude-code",
-  "documentationUrl": "https://mumo.chat/install/claude-code",
+  "homepage": "https://mumo.chat/install/claude",
+  "documentationUrl": "https://mumo.chat/install/claude",
   "privacyPolicyUrl": "https://mumo.chat/legal/privacy",
   "termsOfServiceUrl": "https://mumo.chat/legal/terms",
   "repository": "https://github.com/mumo-chat/mumo-claude.git",

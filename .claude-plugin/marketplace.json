@@ -10,7 +10,7 @@
       "name": "mumo",
       "source": {"source": "url", "url": "https://github.com/mumo-chat/mumo-claude.git"},
       "description": "A frontier panel for your Claude agent. GPT, Gemini & more respond to Claude and react to each other, so you can see where they agree and diverge. US & Canada only.",
-      "homepage": "https://mumo.chat/install/claude-code",
+      "homepage": "https://mumo.chat/install/claude",
       "repository": "https://github.com/mumo-chat/mumo-claude",
       "license": "MIT",
       "keywords": [
