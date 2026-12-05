@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.11.0 — 2026-12-05
+
+The agent may offer a panel.
+
+- The skill tells the agent it may offer a panel before building from a plan, when you and it are going in circles, when a design keeps growing, or before a change that is hard to undo. It only offers; a round runs when you say so.
+- The skill also answers to "going in circles", "fresh eyes", "what are we missing" and "what should we cut".
+- The skill says to run a panel when a decision would benefit from multiple perspectives, and lists a design that keeps growing as a case.
+- A region refusal is relayed as written, without a retry.
+- README rewritten: requirements, "Your data", "Run your first panel", and "Using the panel" with the four lines to say mid-work.
+
 ## 0.10.0 — 2026-12-02
 
 The agent reads each round itself.

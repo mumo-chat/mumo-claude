@@ -2,14 +2,16 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "mumo",
   "displayName": "mumo",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "A frontier panel for your Claude agent. GPT, Gemini & more respond to Claude and react to each other, so you can see where they agree and diverge. US & Canada only.",
   "author": {
     "name": "mumo",
     "url": "https://mumo.chat"
   },
   "homepage": "https://mumo.chat/install/claude-code",
+  "documentationUrl": "https://mumo.chat/install/claude-code",
   "privacyPolicyUrl": "https://mumo.chat/legal/privacy",
+  "termsOfServiceUrl": "https://mumo.chat/legal/terms",
   "repository": "https://github.com/mumo-chat/mumo-claude.git",
   "license": "MIT",
   "keywords": [

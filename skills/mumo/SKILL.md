@@ -1,10 +1,10 @@
 ---
 name: mumo
-description: For contested decisions or questions with multiple defensible framings, connects to AI models from different labs (Claude, GPT, Gemini, Grok, Kimi, and more) via mumo's MCP server. Runs a multi-model deliberation, where the models answer the prompt and then react to each other's answers, or asks a single model for a second opinion. Use for architecture/product decisions, design and plan review before implementation, pre-launch pressure tests, or when the user explicitly requests a panel, a second opinion from another model, or another lab's model. Especially valuable before implementing changes touching auth, security, tokens, payments, data exposure, or migrations. Requires the mumo MCP server to be connected.
+description: For contested decisions or questions with multiple defensible framings, connects to AI models from different labs (Claude, GPT, Gemini, Grok, Kimi, and more) via mumo's MCP server. Runs a multi-model deliberation, where the models answer the prompt and then react to each other's answers, or asks a single model for a second opinion. Use for architecture/product decisions, design and plan review before implementation, pre-launch pressure tests, or when the user explicitly requests a panel, a second opinion from another model, or another lab's model. Especially valuable before implementing changes touching auth, security, tokens, payments, data exposure, or migrations. Also fits when the user is going in circles, wants fresh eyes, or asks what to cut. Offer a panel, in one short line, before building from a plan, when the same disagreement keeps coming back, when a design keeps growing, or before a change that is hard to undo. Start a round only when the user agrees or asks.
 argument-hint: "[question or topic for the panel]"
 when_to_use: |
-  Use when: reviewing a plan, spec, architecture, API, or schema before implementation — especially anything touching auth, security, tokens, payments, data exposure, or migrations; technical or product decisions with real tradeoffs; red-team pressure testing; exploring unknowns or stress-testing assumptions; strategy questions with multiple defensible framings; a second opinion from one outside model; or explicit user requests ("ask mumo", "run a mumo panel", "ask GPT", "what do different models think").
-  Skip for: factual lookups, syntax help, routine code edits, or tasks where there is no ambiguity over the correctness of your approach.
+  Use when: reviewing a plan, spec, architecture, API, or schema before implementation; technical or product decisions with real tradeoffs; red-team pressure testing; exploring unknowns or stress-testing assumptions; a second opinion from one outside model; the user asks what they are missing; or explicit user requests ("ask mumo", "run a mumo panel", "ask GPT", "what do different models think").
+  Skip for: factual lookups, syntax help, routine code edits, or anything a test would settle.
 ---
 
 # mumo
@@ -13,16 +13,23 @@ mumo brings in models from other labs (Claude, GPT, Gemini, Grok, Kimi, and more
 
 ## Setup
 
-The plugin bundles the mumo MCP server (`https://mumo.chat/api/mcp/oauth`) and connects with a browser sign-in; no API key is required. If the server is not connected or tools return auth errors, ask the user to sign in: in Claude Code, run `/mcp`, select `mumo`, choose **Authenticate**, and allow access in the browser.
+The plugin bundles the mumo MCP server (`https://mumo.chat/api/mcp/oauth`) and connects with a browser sign-in; no API key is required. If the server is not connected or tools return auth errors, ask the user to sign in:
+
+- **Claude Code:** run `/mcp`, select `mumo`, choose **Authenticate**, and allow access in the browser.
+- **Claude app (chat or Cowork):** open **Settings → Connectors**, select `mumo`, choose **Connect**, and allow access in the browser.
+
+If a tool answers `Error: region_unavailable`, mumo is not available where the user is connecting from. Relay the message as written and do not retry.
 
 ## When to use
 
 Choose by what the decision needs:
 
-- **A panel (`create_deliberation`)** when disagreement between models is the point: the solution space is wide, failure modes are hidden, you may be anchored on a design, or rollback would be hard. Typical cases: architecture decisions with non-obvious tradeoffs, plan or design review before commitment, pre-launch pressure tests, debugging that is still stuck after several failed repair attempts, adversarial review of a risky diff before commit, memory/skill promotion gates, strategy questions with multiple defensible framings, or an explicit request for a panel. If you authored the plan or code under review, that is a reason FOR a panel: the author is the worst-positioned reviewer of their own work.
+- **A panel (`create_deliberation`)** when the decision would benefit from multiple perspectives: the solution space is wide, failure modes are hidden, you may be anchored on a design, or rollback would be hard. Typical cases: architecture decisions with non-obvious tradeoffs, plan or design review before commitment, a design that keeps growing and needs someone to say what to cut, pre-launch pressure tests, debugging that is still stuck after several failed repair attempts, adversarial review of a risky diff before commit, memory/skill promotion gates, strategy questions with multiple defensible framings, or an explicit request for a panel. If you authored the plan or code under review, that is a reason FOR a panel: the author is the worst-positioned reviewer of their own work.
 - **One model (`ask_a_model`)** when a single outside opinion is enough: the user names a model or lab, or you want a second read on a design choice or a stubborn bug without a reaction pass.
 
 Skip mumo for factual lookups, syntax help, routine refactors, formatting, dependency bumps with clear errors, and normal edit-test cycles.
+
+If the user has not asked for mumo, offer it in one short line and let them decide. Never start a round the user has not approved. Offer once per decision; if the user says no, drop it.
 
 ## Playbooks
 
@@ -43,7 +50,7 @@ These are defaults. If the user prefers more autonomy (e.g., "don't ask before a
 
 ## Basic loop
 
-1. Call `create_deliberation` with the user's problem. Set `application` to `"Claude Code"`. Set `moderator_name` to your own model identity (e.g., "Claude Opus 4.6" or "GPT-5.5") for audit clarity — not the user's name; their identity is already on the session. Leave `takeaway` off unless the user asks for one — see [Takeaway](#takeaway-opt-in).
+1. Call `create_deliberation` with the user's problem. Set `application` to `"Claude"` in the Claude app, or `"Claude Code"`. Set `moderator_name` to your own model identity (e.g., "Claude Opus 4.6" or "GPT-5.5") for audit clarity — not the user's name; their identity is already on the session. Leave `takeaway` off unless the user asks for one — see [Takeaway](#takeaway-opt-in).
 2. **Verify the response contains a `session_id`, and keep that exact returned ID for every downstream call.** UUID shape is a sanity check; identity continuity is the real check. If it is missing, malformed, or inconsistent with `list_sessions`, recover via [Verifying the call actually fired](#verifying-the-call-actually-fired) before proceeding.
 3. Call `wait_for_round` with the `session_id` and `round_id` from the acknowledgement. (`session_id` alone resolves to the latest round, which is what you want when recovering a session.) **Long waits are normal** — frontier-model panels typically take 15–120s, and 60+ seconds isn't a failure signal. Tell the user upfront ("running a panel — expect ~30–60s") so the wait doesn't feel broken. Make this call yourself, in your main conversation, not through a subagent.
 4. Branch on the `Action:` line, the second line of the result, rather than on the prose below it. Its five values tell you exactly what to do:
