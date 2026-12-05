@@ -34,7 +34,7 @@ Claude Code asks before the first use of each mumo tool; choose "always allow" t
 
 ### In the Claude app
 
-Add mumo as a custom connector: open **Settings → Connectors**, choose **Add custom connector**, and enter `https://mumo.chat/api/mcp/oauth`. Sign in to mumo in the browser and click **Allow access**. This adds the tools without the plugin's skill.
+Add mumo as a custom connector: open **Customize → Connectors**, choose **Add custom connector**, and enter `https://mumo.chat/api/mcp/oauth`. Sign in to mumo in the browser and click **Allow access**. This adds the tools without the plugin's skill.
 
 ### Disconnecting
 
@@ -48,7 +48,7 @@ Start with a two-model panel. Ask Claude:
 
 Pick one, and Claude sends it to both models through mumo. Each answers, then reacts to the other's answer: what it keeps, what it challenges, and what it wants explored. A round usually takes one to two minutes. You get a summary of where they agree and disagree, with a link to the full round on `mumo.chat`.
 
-If nothing comes back, check that mumo shows as connected (in Claude Code, run `/mcp`), then try again.
+If nothing comes back, check that mumo shows as connected (in Claude Code, run `/mcp`; in the Claude app, look under **Customize → Connectors**), then try again.
 
 ### Using an API key instead
 

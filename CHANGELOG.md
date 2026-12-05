@@ -8,6 +8,8 @@ The agent may offer a panel.
 - The skill also answers to "going in circles", "fresh eyes", "what are we missing" and "what should we cut".
 - The skill says to run a panel when a decision would benefit from multiple perspectives, and lists a design that keeps growing as a case.
 - A region refusal is relayed as written, without a retry.
+- Written for the Claude app as well as Claude Code: the skill's sign-in help covers both, and sessions started from the Claude app are labelled "Claude".
+- The manifest declares a documentation link and the Terms of Service.
 - README rewritten: requirements, "Your data", "Run your first panel", and "Using the panel" with the four lines to say mid-work.
 
 ## 0.10.0 — 2026-12-02
