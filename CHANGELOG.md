@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 — Unreleased
+
+Clearer instructions for reading the models' reactions and writing prompts.
+
+- The guide to reactions matches what the tools now print: one list, starting with claims that changed a model's view. A changed view can be a narrower claim, not only a reversal.
+- When you're diagnosing a problem, the agent is asked to keep what it observed separate from its own theory, so the models judge the evidence.
+- In follow-ups, the agent names which models agreed, and on what.
+- If a model's safety system declines a request, the agent tells you and does not retry it, rephrase it or send it to another model.
+- The skill now says that what the agent sends goes to mumo and to the outside providers that serve the models.
+- Recovering a lost session is shorter in the skill, with the steps in `references/operating-notes.md`.
+
 ## 1.0.0 — 2026-12-22
 
 Reasoning levels, and clearer instructions for follow-ups and multi-model questions.

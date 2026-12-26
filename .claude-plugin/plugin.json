@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "mumo",
   "displayName": "mumo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A frontier panel for your Claude agent. GPT, Gemini & more respond to Claude and react to each other, so you can see where they agree and diverge. US & Canada only.",
   "author": {
     "name": "mumo",
