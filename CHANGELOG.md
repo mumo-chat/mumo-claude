@@ -10,6 +10,7 @@ Clearer instructions for reading the models' reactions and writing prompts.
 - If a model's safety system declines a request, the agent tells you and does not retry it, rephrase it or send it to another model.
 - The skill now says that what the agent sends goes to mumo and to the outside providers that serve the models.
 - Recovering a lost session is shorter in the skill, with the steps in `references/operating-notes.md`.
+- A standing instruction such as "run a panel without asking" counts as approval to start.
 
 ## 1.0.0 — 2026-12-22
 
