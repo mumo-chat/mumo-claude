@@ -95,7 +95,7 @@ Skip mumo for factual lookups, routine refactors, formatting, syntax help, or an
 
 ## What's in the box
 
-- **`.claude-plugin/plugin.json`** — the plugin manifest, including the mumo MCP server (`https://mumo.chat/api/mcp/oauth`, connected with a browser sign-in). Tools: `create_deliberation`, `ask_a_model`, `wait_for_round`, `append_round`, `get_session`, `list_sessions`, `list_models`, `share_session`, `get_credit`.
+- **`.claude-plugin/plugin.json`** — the plugin manifest, including the mumo MCP server (`https://mumo.chat/api/mcp/oauth`, connected with a browser sign-in). Tools: `create_deliberation`, `ask_a_model`, `wait_for_round`, `append_round`, `create_upload`, `get_session`, `list_sessions`, `list_models`, `share_session`, `get_credit`.
 - **`skills/mumo/SKILL.md`** — the skill that teaches Claude how to use mumo: when to offer or run a round, the loop (create → wait → read → summarize → append or stop), how to read reactions, and how to write your own.
 - **`skills/mumo/playbooks/`** — playbooks loaded on demand: `contested-decision`, `design-review`, `uncertainty-expansion`, `red-team`.
 - **`skills/mumo/references/`** — reference docs: `reading-reactions`, `writing-reactions`, `model-selection`, `synthesis`, `takeaway`, `operating-notes`.
